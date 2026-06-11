@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>帰化要件診断ツール - 行政書士向けヒアリングシート</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-content">
+        <h1>帰化要件診断ツール</h1>
+        <p>初回面談でのヒアリング内容から、帰化の可能性や必要書類の目安を自動判定します。</p>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <form id="assessment-form">
+        <div class="cards-layout">
+          
+          <!-- カード1：基本情報 -->
+          <section class="card" id="card-basic">
+            <div class="card-header">
+              <span class="card-icon">👤</span>
+              <h2>基本情報</h2>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label for="birth-decade">生年月（西暦）</label>
+                <select id="birth-decade" name="birth-decade">
+                  <option value="">選択してください</option>
+                  <option value="1950">1950年代</option>
+                  <option value="1960">1960年代</option>
+                  <option value="1970">1970年代</option>
+                  <option value="1980">1980年代</option>
+                  <option value="1990">1990年代</option>
+                  <option value="2000">2000年代</option>
+                  <option value="2010">2010年代</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="nationality">国籍</label>
+                  <select id="nationality" name="nationality">
+                    <option value="">選択してください</option>
+                    <option value="中国">中国</option>
+                    <option value="韓国">韓国</option>
+                    <option value="フィリピン">フィリピン</option>
+                    <option value="ベトナム">ベトナム</option>
+                    <option value="ネパール">ネパール</option>
+                    <option value="アメリカ">アメリカ</option>
+                    <option value="ブラジル">ブラジル</option>
+                    <option value="その他">その他</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="birthplace">出生地</label>
+                  <select id="birthplace" name="birthplace">
+                    <option value="">選択してください</option>
+                    <option value="中国">中国</option>
+                    <option value="韓国">韓国</option>
+                    <option value="フィリピン">フィリピン</option>
+                    <option value="ベトナム">ベトナム</option>
+                    <option value="ネパール">ネパール</option>
+                    <option value="アメリカ">アメリカ</option>
+                    <option value="ブラジル">ブラジル</option>
+                    <option value="その他">その他</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>現住所</label>
+                <div class="form-row">
+                  <select id="pref" name="pref" class="half-width">
+                    <option value="">都道府県</option>
+                    <!-- JavaScriptで主要都道府県を挿入 -->
+                  </select>
+                  <select id="city" name="city" class="half-width" disabled>
+                    <option value="">市区町村</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="residence-years">日本での在留年数</label>
+                  <select id="residence-years" name="residence-years">
+                    <option value="">選択</option>
+                    <option value="1年未満">1年未満</option>
+                    <option value="1〜3年">1〜3年</option>
+                    <option value="3〜5年">3〜5年</option>
+                    <option value="5〜10年">5〜10年</option>
+                    <option value="10年以上">10年以上</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="visa-status">現在の在留資格</label>
+                  <select id="visa-status" name="visa-status">
+                    <option value="">選択</option>
+                    <option value="技人国">技術・人文知識・国際業務</option>
+                    <option value="留学">留学</option>
+                    <option value="家族滞在">家族滞在</option>
+                    <option value="永住者の配偶者等">永住者の配偶者等</option>
+                    <option value="日本人の配偶者等">日本人の配偶者等</option>
+                    <option value="定住者">定住者</option>
+                    <option value="永住者">永住者</option>
+                    <option value="経営管理">経営・管理</option>
+                    <option value="特定技能">特定技能</option>
+                    <option value="その他">その他</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="visa-period">在留期間</label>
+                  <select id="visa-period" name="visa-period">
+                    <option value="">選択</option>
+                    <option value="1年">1年</option>
+                    <option value="3年">3年</option>
+                    <option value="5年">5年</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="visa-expire">在留期限</label>
+                  <select id="visa-expire" name="visa-expire">
+                    <option value="">選択</option>
+                    <option value="1年以内">1年以内</option>
+                    <option value="1〜2年">1〜2年</option>
+                    <option value="2年以上">2年以上</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- カード2：家族・身分関係 -->
+          <section class="card" id="card-family">
+            <div class="card-header">
+              <span class="card-icon">👨‍👩‍👧</span>
+              <h2>家族・身分関係</h2>
+            </div>
+            <div class="card-body">
+              <div class="form-group radio-group">
+                <label>配偶者の有無</label>
+                <div class="radio-options">
+                  <label><input type="radio" name="has-spouse" value="あり"> あり</label>
+                  <label><input type="radio" name="has-spouse" value="なし" checked> なし</label>
+                </div>
+              </div>
+              
+              <!-- 配偶者ありの場合のみ表示 -->
+              <div id="spouse-details" class="conditional-section hidden">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="spouse-nationality">配偶者の国籍</label>
+                    <select id="spouse-nationality" name="spouse-nationality">
+                      <option value="">選択</option>
+                      <option value="日本">日本</option>
+                      <option value="外国">外国</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="spouse-visa">配偶者の在留資格</label>
+                    <select id="spouse-visa" name="spouse-visa">
+                      <option value="">選択</option>
+                      <option value="日本人">日本人</option>
+                      <option value="永住者">永住者</option>
+                      <option value="定住者">定住者</option>
+                      <option value="就労ビザ">就労ビザ</option>
+                      <option value="家族滞在">家族滞在</option>
+                      <option value="留学生">留学生</option>
+                      <option value="その他">その他</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="children-count">子どもの人数</label>
+                <select id="children-count" name="children-count">
+                  <option value="0">0人</option>
+                  <option value="1">1人</option>
+                  <option value="2">2人</option>
+                  <option value="3以上">3人以上</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cohabiting-family">同居家族の詳細（国籍・在留資格）</label>
+                <input type="text" id="cohabiting-family" name="cohabiting-family" placeholder="例：妻（中国籍・家族滞在）、子（日本国籍）など自由に記述">
+              </div>
+              <div class="form-group checkbox-group">
+                <label>日本人親族の有無（複数選択可）</label>
+                <div class="checkbox-options">
+                  <label id="jp-spouse-label"><input type="checkbox" name="jp-relatives" value="配偶者"> 配偶者</label>
+                  <label><input type="checkbox" name="jp-relatives" value="子"> 子</label>
+                  <label><input type="checkbox" name="jp-relatives" value="親"> 親</label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="marriage-history">婚姻歴</label>
+                <select id="marriage-history" name="marriage-history">
+                  <option value="">選択</option>
+                  <option value="未婚">未婚</option>
+                  <option value="初婚">初婚</option>
+                  <option value="再婚">再婚</option>
+                  <option value="離婚歴あり">離婚歴あり（現在独身）</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- カード3：在留状況 -->
+          <section class="card" id="card-residence">
+            <div class="card-header">
+              <span class="card-icon">🛂</span>
+              <h2>在留状況</h2>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label for="visa-change-history">在留資格の変遷</label>
+                <select id="visa-change-history" name="visa-change-history">
+                  <option value="変更なし">変更なし</option>
+                  <option value="1回変更">1回変更</option>
+                  <option value="2回以上変更">2回以上変更</option>
+                </select>
+              </div>
+              
+              <!-- 変更ありの場合表示 -->
+              <div id="visa-gap-section" class="conditional-section hidden">
+                <div class="form-group radio-group">
+                  <label>空白期間の有無</label>
+                  <div class="radio-options">
+                    <label><input type="radio" name="visa-gap" value="あり"> あり</label>
+                    <label><input type="radio" name="visa-gap" value="なし" checked> なし</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="visa-renewal-count">在留期間更新の回数</label>
+                  <select id="visa-renewal-count" name="visa-renewal-count">
+                    <option value="0回">0回</option>
+                    <option value="1回">1回</option>
+                    <option value="2回">2回</option>
+                    <option value="3回以上">3回以上</option>
+                  </select>
+                </div>
+                <div class="form-group radio-group">
+                  <label>不許可歴</label>
+                  <div class="radio-options">
+                    <label><input type="radio" name="rejection-history" value="あり"> あり</label>
+                    <label><input type="radio" name="rejection-history" value="なし" checked> なし</label>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="days-out-of-japan">年間の出国日数</label>
+                <select id="days-out-of-japan" name="days-out-of-japan">
+                  <option value="">選択</option>
+                  <option value="30日以内">30日以内</option>
+                  <option value="30〜90日">30〜90日</option>
+                  <option value="90〜150日">90〜150日</option>
+                  <option value="150日以上">150日以上</option>
+                </select>
+              </div>
+              <div class="form-group radio-group">
+                <label>不法就労・資格外活動違反</label>
+                <div class="radio-options">
+                  <label><input type="radio" name="illegal-work" value="あり"> あり</label>
+                  <label><input type="radio" name="illegal-work" value="なし" checked> なし</label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- カード4：素行要件（犯罪・税金） -->
+          <section class="card" id="card-conduct">
+            <div class="card-header">
+              <span class="card-icon">⚖️</span>
+              <h2>素行要件（犯罪・税金）</h2>
+            </div>
+            <div class="card-body">
+              <h3 class="sub-section-title">違反・犯罪歴</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="traffic-violation">交通違反</label>
+                  <select id="traffic-violation" name="traffic-violation">
+                    <option value="なし">なし</option>
+                    <option value="1回">1回</option>
+                    <option value="2回">2回</option>
+                    <option value="3回以上">3回以上</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="criminal-record">刑事罰</label>
+                  <select id="criminal-record" name="criminal-record">
+                    <option value="なし">なし</option>
+                    <option value="罰金あり">罰金あり</option>
+                    <option value="執行猶予あり">執行猶予あり</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group radio-group">
+                <label>DV・家庭内トラブル</label>
+                <div class="radio-options">
+                  <label><input type="radio" name="dv-trouble" value="あり"> あり</label>
+                  <label><input type="radio" name="dv-trouble" value="なし" checked> なし</label>
+                </div>
+              </div>
+
+              <h3 class="sub-section-title">税金・年金・保険の納付状況</h3>
+              <div class="tax-grid">
+                <div class="form-group">
+                  <label for="resident-tax">住民税</label>
+                  <select id="resident-tax" name="resident-tax">
+                    <option value="完納">完納</option>
+                    <option value="一部滞納">一部滞納</option>
+                    <option value="滞納あり">滞納あり</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="health-insurance">国民健康保険料</label>
+                  <select id="health-insurance" name="health-insurance">
+                    <option value="完納">完納</option>
+                    <option value="一部滞納">一部滞納</option>
+                    <option value="加入していない">加入していない</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="national-pension">国民年金</label>
+                  <select id="national-pension" name="national-pension">
+                    <option value="完納">完納</option>
+                    <option value="未納あり">未納あり</option>
+                    <option value="免除中">免除中</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="social-insurance">社会保険料</label>
+                  <select id="social-insurance" name="social-insurance">
+                    <option value="完納">完納</option>
+                    <option value="未納あり">未納あり</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="income-tax">所得税</label>
+                  <select id="income-tax" name="income-tax">
+                    <option value="完納">完納</option>
+                    <option value="未納あり">未納あり</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="corporate-tax">法人税・消費税（経営者）</label>
+                  <select id="corporate-tax" name="corporate-tax">
+                    <option value="該当なし">該当なし</option>
+                    <option value="完納">完納</option>
+                    <option value="未納あり">未納あり</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- カード5：生計要件 -->
+          <section class="card" id="card-livelihood">
+            <div class="card-header">
+              <span class="card-icon">💰</span>
+              <h2>生計要件</h2>
+            </div>
+            <div class="card-body">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="occupation">職業</label>
+                  <select id="occupation" name="occupation">
+                    <option value="">選択</option>
+                    <option value="会社員">会社員</option>
+                    <option value="自営業">自営業</option>
+                    <option value="経営者">経営者</option>
+                    <option value="パート・アルバイト">パート・アルバイト</option>
+                    <option value="無職">無職</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="employment-years">勤続年数（経営者の場合は設立/就任年数）</label>
+                  <select id="employment-years" name="employment-years">
+                    <option value="">選択</option>
+                    <option value="1年未満">1年未満</option>
+                    <option value="1〜3年">1〜3年</option>
+                    <option value="3〜5年">3〜5年</option>
+                    <option value="5年以上">5年以上</option>
+                  </select>
+                </div>
+              </div>
+              
+              <!-- 経営者の場合のみ表示 -->
+              <div id="manager-details" class="conditional-section hidden">
+                <h3 class="sub-section-title">会社経営情報</h3>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="company-sales">会社の年商（売上高）</label>
+                    <select id="company-sales" name="company-sales">
+                      <option value="">選択</option>
+                      <option value="1000万未満">1000万未満</option>
+                      <option value="1000〜5000万">1000〜5000万</option>
+                      <option value="5000万〜1億">5000万〜1億</option>
+                      <option value="1億以上">1億以上</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="company-profit-3yrs">過去3年間の決算状況</label>
+                    <select id="company-profit-3yrs" name="company-profit-3yrs">
+                      <option value="">選択</option>
+                      <option value="3期連続で黒字">3期連続で黒字</option>
+                      <option value="赤字の期があるが直近は黒字">赤字の期があるが直近は黒字</option>
+                      <option value="直近が赤字（債務超過なし）">直近が赤字（債務超過なし）</option>
+                      <option value="直近が赤字（債務超過あり）">直近が赤字（債務超過あり）</option>
+                      <option value="設立から3年未満">設立から3年未満</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="company-employees">従業員数</label>
+                    <select id="company-employees" name="company-employees">
+                      <option value="">選択</option>
+                      <option value="役員のみ">役員のみ（従業員0人）</option>
+                      <option value="1〜4人">1〜4人</option>
+                      <option value="5人以上">5人以上</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="annual-income">年収（概算）</label>
+                  <select id="annual-income" name="annual-income">
+                    <option value="">選択</option>
+                    <option value="100万未満">100万未満</option>
+                    <option value="100〜200万">100〜200万</option>
+                    <option value="200〜300万">200〜300万</option>
+                    <option value="300〜400万">300〜400万</option>
+                    <option value="400〜500万">400〜500万</option>
+                    <option value="500万以上">500万以上</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="household-income">世帯年収</label>
+                  <select id="household-income" name="household-income">
+                    <option value="">選択</option>
+                    <option value="200万未満">200万未満</option>
+                    <option value="200〜400万">200〜400万</option>
+                    <option value="400〜600万">400〜600万</option>
+                    <option value="600万以上">600万以上</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="savings">貯金額</label>
+                  <select id="savings" name="savings">
+                    <option value="">選択</option>
+                    <option value="なし">なし</option>
+                    <option value="〜50万">〜50万</option>
+                    <option value="50〜100万">50〜100万</option>
+                    <option value="100〜300万">100〜300万</option>
+                    <option value="300万以上">300万以上</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="supporter-income">扶養者の収入状況</label>
+                  <select id="supporter-income" name="supporter-income">
+                    <option value="該当なし">該当なし</option>
+                    <option value="十分">十分（月額20万円・年収240万円以上目安）</option>
+                    <option value="不足気味">不足気味（月額15万円未満・年収180万円以下目安）</option>
+                    <option value="不明">不明</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group radio-group">
+                <label>生活保護歴</label>
+                <div class="radio-options">
+                  <label><input type="radio" name="welfare-history" value="あり"> あり</label>
+                  <label><input type="radio" name="welfare-history" value="なし" checked> なし</label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- カード6：日本語能力 -->
+          <section class="card" id="card-japanese">
+            <div class="card-header">
+              <span class="card-icon">🗣️</span>
+              <h2>日本語能力</h2>
+            </div>
+            <div class="card-body">
+              <div class="form-group checkbox-group">
+                <label>読み書き（複数選択可）</label>
+                <div class="checkbox-options">
+                  <label><input type="checkbox" name="japanese-rw" value="ひらがな可"> ひらがな可</label>
+                  <label><input type="checkbox" name="japanese-rw" value="カタカナ可"> カタカナ可</label>
+                  <label><input type="checkbox" name="japanese-rw" value="簡単な漢字可"> 簡単な漢字可</label>
+                  <label><input type="checkbox" name="japanese-rw" value="難しい"> 難しい</label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="conversation-level">会話レベル</label>
+                <select id="conversation-level" name="conversation-level">
+                  <option value="">選択</option>
+                  <option value="日常会話可">日常会話可</option>
+                  <option value="簡単な会話のみ">簡単な会話のみ</option>
+                  <option value="難しい">難しい</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="jlpt">日本語試験</label>
+                  <select id="jlpt" name="jlpt">
+                    <option value="">選択</option>
+                    <option value="JLPT N1">JLPT N1</option>
+                    <option value="JLPT N2">JLPT N2</option>
+                    <option value="JLPT N3">JLPT N3</option>
+                    <option value="JLPT N4">JLPT N4</option>
+                    <option value="JLPT N5">JLPT N5</option>
+                    <option value="未受験">未受験</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="elementary-level">小学校3年生レベルの理解</label>
+                  <select id="elementary-level" name="elementary-level">
+                    <option value="">選択</option>
+                    <option value="できる">できる</option>
+                    <option value="やや難しい">やや難しい</option>
+                    <option value="できない">できない</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- カード7：国籍要件（本国法） -->
+          <section class="card" id="card-nationality-law">
+            <div class="card-header">
+              <span class="card-icon">📜</span>
+              <h2>国籍要件（本国法）</h2>
+            </div>
+            <div class="card-body">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="dual-nationality">重国籍禁止</label>
+                  <select id="dual-nationality" name="dual-nationality">
+                    <option value="">選択</option>
+                    <option value="あり">あり</option>
+                    <option value="なし">なし</option>
+                    <option value="不明">不明</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="renunciation">国籍離脱手続き</label>
+                  <select id="renunciation" name="renunciation">
+                    <option value="">選択</option>
+                    <option value="可能">可能</option>
+                    <option value="困難">困難</option>
+                    <option value="不明">不明</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="military-duty">軍務義務</label>
+                  <select id="military-duty" name="military-duty">
+                    <option value="">選択</option>
+                    <option value="あり">あり</option>
+                    <option value="なし">なし</option>
+                    <option value="不明">不明</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- カード8：帰化の動機・予定 -->
+          <section class="card" id="card-motivation">
+            <div class="card-header">
+              <span class="card-icon">🎯</span>
+              <h2>帰化の動機・予定</h2>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label for="motivation">帰化理由</label>
+                <select id="motivation" name="motivation">
+                  <option value="">選択</option>
+                  <option value="就労安定">就労安定</option>
+                  <option value="家族のため">家族のため</option>
+                  <option value="日本で長く生活">日本で長く生活</option>
+                  <option value="子どもの教育">子どもの教育</option>
+                  <option value="その他">その他</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <div class="form-group radio-group">
+                  <label>氏名変更希望</label>
+                  <div class="radio-options">
+                    <label><input type="radio" name="name-change" value="あり"> あり</label>
+                    <label><input type="radio" name="name-change" value="なし" checked> なし</label>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="future-plan">今後の生活予定</label>
+                  <select id="future-plan" name="future-plan">
+                    <option value="">選択</option>
+                    <option value="日本で継続">日本で継続</option>
+                    <option value="未定">未定</option>
+                    <option value="他国移住の可能性あり">他国移住の可能性あり</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- カード9：必要書類判定用 -->
+          <section class="card" id="card-documents">
+            <div class="card-header">
+              <span class="card-icon">📄</span>
+              <h2>必要書類判定用</h2>
+            </div>
+            <div class="card-body">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="home-docs">本国書類の取得可否</label>
+                  <select id="home-docs" name="home-docs">
+                    <option value="">選択</option>
+                    <option value="取得可能">取得可能</option>
+                    <option value="困難">困難</option>
+                    <option value="不明">不明</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="passport-validity">パスポート有効期限</label>
+                  <select id="passport-validity" name="passport-validity">
+                    <option value="">選択</option>
+                    <option value="1年以上">1年以上</option>
+                    <option value="半年〜1年">半年〜1年</option>
+                    <option value="半年未満">半年未満</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="moving-count">転居回数（直近5年）</label>
+                  <select id="moving-count" name="moving-count">
+                    <option value="">選択</option>
+                    <option value="0〜1回">0〜1回</option>
+                    <option value="2〜3回">2〜3回</option>
+                    <option value="4回以上">4回以上</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <div class="action-container">
+          <button type="button" id="evaluate-btn" class="btn-primary">
+            <span class="btn-icon">✨</span>
+            診断を実行する
+          </button>
+        </div>
+      </form>
+
+      <!-- 診断結果エリア -->
+      <section id="result-section" class="result-container hidden">
+        <div class="result-header" style="display: flex; justify-content: space-between; align-items: center;">
+          <h2>診断結果</h2>
+          <button type="button" id="print-btn" class="btn-secondary print-hidden">
+            <span class="btn-icon">🖨️</span> 印刷する
+          </button>
+        </div>
+        
+        <div class="result-content">
+          <div class="result-main-card">
+            <div id="evaluation-badge" class="badge">判定中...</div>
+            <h3 id="evaluation-title">要件を確認しています</h3>
+            <p id="evaluation-message">入力内容に基づく簡易診断結果がここに表示されます。</p>
+          </div>
+
+          <div class="result-details-grid">
+            <div class="detail-card warning-card">
+              <h4><span class="icon">⚠️</span> 不足・要注意要件</h4>
+              <ul id="missing-requirements-list" class="checklist">
+                <li>判定を実行してください</li>
+              </ul>
+            </div>
+
+            <div class="detail-card info-card">
+              <h4><span class="icon">🏛️</span> 管轄法務局</h4>
+              <div id="legal-bureau-info">
+                住所が未入力です
+              </div>
+            </div>
+          </div>
+
+          <div class="documents-card">
+            <h4><span class="icon">📋</span> 必要書類チェックリスト（目安）</h4>
+            <ul id="document-checklist" class="document-list">
+              <li>判定を実行してください</li>
+            </ul>
+          </div>
+
+          <div class="reference-card">
+            <h4><span class="icon">🔗</span> 根拠となる情報・参考リンク</h4>
+            <div class="reference-item">
+              <a href="https://www.moj.go.jp/MINJI/minji78.html" target="_blank" rel="noopener noreferrer" class="reference-link">法務省：国籍Q&A（帰化の一般的な条件）<span class="external-icon">↗</span></a>
+              <blockquote class="reference-quote">
+                「帰化するための一般的な条件には，次のようなものがあります。<br>
+                １　引き続き５年以上日本に住所を有すること。<br>
+                ２　２０歳以上（注）で本国法によって能力を有すること。<br>
+                ３　素行が善良であること。<br>
+                ４　自己又は生計を一にする配偶者その他の親族の資産又は技能によって生計を営むことができること。<br>
+                ５　国籍を有せず，又は日本の国籍の取得によってその国籍を失うべきこと。<br>
+                ６　日本国憲法施行の日以後において，日本国憲法又はその下に成立した政府を暴力で破壊することを企て，若しくは主張し，又はこれを企て，若しくは主張する政党その他の団体を結成し，若しくはこれに加入したことがないこと。」
+              </blockquote>
+            </div>
+            <div class="reference-item">
+              <a href="https://www.moj.go.jp/MINJI/minji06_00063.html" target="_blank" rel="noopener noreferrer" class="reference-link">法務省：帰化許可申請について<span class="external-icon">↗</span></a>
+              <blockquote class="reference-quote">
+                「帰化許可申請に当たっては，帰化の要件を備えているかどうか，どのような書類が必要となるかなどについて，事前に，お住まいの住所を管轄する法務局・地方法務局（国籍業務取扱局）に御相談ください。<br>
+                ※　国籍に関する相談は，予約制とさせていただいております。」
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
